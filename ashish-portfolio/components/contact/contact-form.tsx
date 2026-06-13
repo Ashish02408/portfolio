@@ -3,11 +3,63 @@
 import { useState } from "react";
 
 export default function ContactForm() {
-  const [loading, setLoading] =
-    useState(false);
+  const [loading, setLoading] = useState(false);
+
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    company: "",
+    message: "",
+  });
+
+  const handleChange = (
+    e: React.ChangeEvent<
+      HTMLInputElement | HTMLTextAreaElement
+    >
+  ) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoading(true);
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await res.json();
+
+      if (data.success) {
+        alert("Message sent successfully!");
+
+        setFormData({
+          name: "",
+          email: "",
+          company: "",
+          message: "",
+        });
+      } else {
+        alert("Failed to send message");
+      }
+    } catch (err) {
+      alert("Something went wrong");
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <form
+      onSubmit={handleSubmit}
       className="
       glass
       rounded-3xl
@@ -16,6 +68,9 @@ export default function ContactForm() {
       "
     >
       <input
+        name="name"
+        value={formData.name}
+        onChange={handleChange}
         placeholder="Name"
         className="
         w-full
@@ -27,8 +82,11 @@ export default function ContactForm() {
       />
 
       <input
-        placeholder="Email"
+        name="email"
         type="email"
+        value={formData.email}
+        onChange={handleChange}
+        placeholder="Email"
         className="
         w-full
         bg-white/5
@@ -39,6 +97,9 @@ export default function ContactForm() {
       />
 
       <input
+        name="company"
+        value={formData.company}
+        onChange={handleChange}
         placeholder="Company"
         className="
         w-full
@@ -50,7 +111,10 @@ export default function ContactForm() {
       />
 
       <textarea
+        name="message"
         rows={6}
+        value={formData.message}
+        onChange={handleChange}
         placeholder="Message"
         className="
         w-full
@@ -71,9 +135,10 @@ export default function ContactForm() {
         py-4
         hover:bg-indigo-500
         transition
+        disabled:opacity-50
         "
       >
-        Send Message
+        {loading ? "Sending..." : "Send Message"}
       </button>
     </form>
   );

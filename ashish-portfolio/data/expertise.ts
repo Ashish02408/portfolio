@@ -1,4 +1,18 @@
-export const expertise = [
+export type IconName =
+  | "workflow"
+  | "database"
+  | "shield"
+  | "cloud"
+  | "server"
+  | "cpu";
+
+export interface ExpertiseItem {
+  title: string;
+  icon: IconName;
+  description: string;
+}
+
+export const expertise: ExpertiseItem[] = [
   {
     title: "Event-Driven Systems",
     icon: "workflow",

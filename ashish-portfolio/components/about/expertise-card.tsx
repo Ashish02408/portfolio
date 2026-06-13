@@ -1,7 +1,6 @@
 "use client";
 
 import { motion } from "framer-motion";
-
 import {
   Cloud,
   Server,
@@ -20,10 +19,12 @@ const icons = {
   shield: Shield,
 };
 
+export type IconName = keyof typeof icons;
+
 interface Props {
   title: string;
   description: string;
-  icon: keyof typeof icons;
+  icon: IconName;
 }
 
 export default function ExpertiseCard({
@@ -35,9 +36,7 @@ export default function ExpertiseCard({
 
   return (
     <motion.div
-      whileHover={{
-        y: -8,
-      }}
+      whileHover={{ y: -8 }}
       className="
         glass
         rounded-3xl
