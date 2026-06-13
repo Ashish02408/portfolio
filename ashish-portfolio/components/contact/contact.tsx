@@ -114,16 +114,26 @@ export default function Contact() {
 
                   <div className="flex gap-4">
                     <FaLinkedin />
-                    <span>
+                    <a
+                      href="https://linkedin.com/in/ashish-ranjan-39474a17a"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-gray-300 hover:text-cyan-400 hover:underline transition-colors"
+                    >
                       linkedin.com/in/ashish-ranjan-39474a17a
-                    </span>
+                    </a>
                   </div>
 
                   <div className="flex gap-4">
                     <FaGithub />
-                    <span>
+                    <a
+                      href="https://github.com/Ashish02408"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-gray-300 hover:text-cyan-400 hover:underline transition-colors"
+                    >
                       github.com/Ashish02408
-                    </span>
+                    </a>
                   </div>
 
                   <div className="flex gap-4">
@@ -131,9 +141,14 @@ export default function Contact() {
                       size={20}
                       className="text-orange-400"
                     />
-                    <span>
+                    <a
+                      href="https://leetcode.com/u/ashish02408/"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-gray-300 hover:text-orange-400 hover:underline transition-colors"
+                    >
                       leetcode.com/u/ashish02408/
-                    </span>
+                    </a>
                   </div>
 
                 </div>
