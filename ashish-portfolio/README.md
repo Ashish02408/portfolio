@@ -1,36 +1,115 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ashish Ranjan — Portfolio
+
+Personal portfolio website for **Ashish Ranjan** (Software Engineer II), showcasing experience in distributed systems, platform engineering, and cloud-native backend development.
+
+## Live Demo
+
+**Live URL:** https://portfolio-eight-roan-78shoieaiy.vercel.app/
+<!-- Replace the URL above with the deployed portfolio link. -->
+
+## Overview
+
+This is a single-page portfolio built with the Next.js App Router. It highlights professional experience, platform engineering initiatives, technical skills, certifications, education, and includes a contact form.
+
+### Sections
+
+- **Hero** — Intro, role positioning, resume download, and key impact metrics
+- **Current Focus** — Active platform initiatives
+- **Engineering Impact** — Metrics/outcomes
+- **About** — Professional summary and core expertise areas
+- **Experience** — Work history and key achievements
+- **Technical Expertise** — Skills grouped by domain
+- **Tech Stack** — Terminal-style stack snapshot
+- **Platform Engineering Initiatives** — Project/initiative cards with impact and architecture highlights
+- **Certifications**
+- **Education**
+- **Contact** — Contact details, social links, and email form
+
+## Tech Stack
+
+- **Framework:** [Next.js 16](https://nextjs.org/) (App Router)
+- **Language:** TypeScript
+- **UI:** React 19, Tailwind CSS v4
+- **Animation:** Framer Motion
+- **Icons:** Lucide React, React Icons
+- **UI Primitives:** Radix UI / shadcn-style components
+- **Email:** [Resend](https://resend.com/) (contact form API route)
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 20+ (recommended)
+- npm (or pnpm/yarn/bun)
+
+### 1. Install dependencies
+
+```bash
+npm install
+```
+
+### 2. Configure environment variables
+
+Create a `.env.local` file in the project root:
+
+```bash
+RESEND_API_KEY=your_resend_api_key
+```
+
+This is required for the contact form (`POST /api/contact`) to send emails.
+
+### 3. Run the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Available Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run dev     # Start local development server
+npm run build   # Create production build
+npm run start   # Start production server
+npm run lint    # Run ESLint
+```
 
-## Learn More
+## Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+```text
+app/                  # Next.js App Router pages, layout, styles, API routes
+  api/contact/        # Contact form email endpoint (Resend)
+components/           # UI sections and reusable components
+  hero/               # Hero section + animated background layers
+  about/              # About and expertise cards
+  experience/         # Experience timeline
+  projects/           # Project/initiative cards
+  contact/            # Contact section and form
+  ui/                 # Shared UI primitives
+data/                 # Portfolio content (experience, projects, skills, etc.)
+lib/                  # Utilities and motion variants
+public/               # Static assets (resume PDF, logos, icons)
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Content Updates
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Most portfolio content is data-driven and can be updated in the `data/` directory:
 
-## Deploy on Vercel
+- `data/experience.ts` — roles, achievements, technologies
+- `data/projects.ts` — platform initiatives/projects
+- `data/skills.ts` — skill categories
+- `data/metrics.ts` — impact metrics
+- `data/education.ts` — education details
+- `data/certifications.ts` — certifications
+- `data/expertise.ts` — about/expertise cards
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deployment
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Deploy on any platform that supports Next.js (e.g. [Vercel](https://vercel.com/)).
+
+Before deploying, make sure to:
+
+1. Set `RESEND_API_KEY` in your hosting environment.
+2. Replace the **Live URL** placeholder at the top of this README with the deployed link.
+3. Verify contact form delivery and resume/social links.
