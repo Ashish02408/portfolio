@@ -4,7 +4,7 @@ Personal portfolio website for **Ashish Ranjan** (Software Engineer II), showcas
 
 ## Live Demo
 
-**Live URL:** https://portfolio-eight-roan-78shoieaiy.vercel.app/
+**Live URL:** https://ashishranjan-dev.vercel.app
 <!-- Replace the URL above with the deployed portfolio link. -->
 
 ## Overview
